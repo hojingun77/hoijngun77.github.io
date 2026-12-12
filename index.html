@@ -68,6 +68,12 @@
       will-change: transform;
     }
 
+    /* View Mode Toggle Sliding Pill Animation */
+    .view-toggle-pill {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, width;
+    }
+
     /* Floating Cursor Preview (Desktop Work List Hover) */
     #cursor-preview {
       position: fixed;
@@ -225,7 +231,6 @@
       display: none !important;
     }
 
-    /* Curved Bottom Edge SVG Skirt with subtle drop-shadow for White-on-White lift */
     .preloader-curve-wrap {
       position: absolute;
       left: 0;
@@ -246,7 +251,6 @@
       transition: d 0.85s cubic-bezier(0.76, 0, 0.24, 1);
     }
 
-    /* Greeting Line & HI-to-Logo Morph Transitions */
     #preloader-greeting-stage {
       transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.36s ease;
     }
@@ -270,7 +274,6 @@
       filter: blur(0px);
     }
 
-    /* Individual Stroke Draw / Pop inside Preloader H Logo */
     .pl-stroke-h {
       transform-origin: center;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
@@ -321,7 +324,6 @@
       opacity: 1;
     }
 
-    /* Subtle Hero Reveal Parallax on Curtain Lift */
     #main-content-wrapper {
       transform: translate3d(0, 36px, 0);
       transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
@@ -334,12 +336,8 @@
 </head>
 <body class="bg-pure text-ink selection:bg-ink selection:text-pure">
 
-  <!-- =====================================================================
-       0. ENTRY PRELOADER (10-Language Greetings -> "• HI" -> Personal CI Logo ONLY)
-       ===================================================================== -->
   <div id="entry-preloader" onclick="skipPreloader()" role="status" aria-live="polite" title="클릭하면 인트로를 바로 건너뜁니다">
     <div class="relative flex items-center justify-center w-full max-w-xl px-6 h-64">
-      <!-- Stage A: Multilingual Greetings ending with "• HI" -->
       <div id="preloader-greeting-stage" class="flex items-center justify-center gap-3.5 sm:gap-4 select-none">
         <span id="preloader-dot" class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-ink inline-block shrink-0 transition-transform duration-300"></span>
         <span id="preloader-word" class="font-display text-3xl sm:text-5xl md:text-[54px] font-normal tracking-tight text-ink leading-none">
@@ -347,32 +345,25 @@
         </span>
       </div>
 
-      <!-- Stage B: Morph Target — Personal CI 'H' Logo Mark ONLY (Locked Rule 01) -->
       <div id="preloader-logo-stage" class="absolute inset-0 flex flex-col items-center justify-center select-none">
         <div class="w-24 h-32 sm:w-28 sm:h-36 rounded-2xl bg-slate p-4 flex items-center justify-center shadow-xl border border-ink/10">
           <svg viewBox="0 0 120 170" class="w-full h-full overflow-visible">
-            <!-- H (White left stem + crossbar) -->
             <g class="pl-stroke-h">
               <rect x="18" y="42" width="14" height="106" rx="7" fill="#FFFFFF" />
               <rect x="18" y="88" width="76" height="14" rx="7" fill="#FFFFFF" />
             </g>
-            <!-- N (Translucent diagonal bridge) -->
             <line class="pl-stroke-n" x1="25" y1="50" x2="87" y2="140" stroke="rgba(255,255,255,0.55)" stroke-width="13" stroke-linecap="round" stroke-dasharray="120" />
-            <!-- J & I (Ink Black inverted hook stem) -->
             <path class="pl-stroke-ji" d="M68 62 C68 48, 88 48, 88 64 L88 141" fill="none" stroke="#0B0B0C" stroke-width="14" stroke-linecap="round" stroke-dasharray="130" />
-            <!-- O & 'i' dot (Ink Black top ring) -->
             <circle class="pl-stroke-o" cx="88" cy="24" r="14" fill="none" stroke="#0B0B0C" stroke-width="11" />
           </svg>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Skip Micro-Hint -->
     <span class="absolute bottom-7 right-6 sm:right-10 font-display text-[11px] uppercase tracking-widest text-ink/40 hover:text-ink transition">
       Click anywhere to skip
     </span>
 
-    <!-- Curved Bottom Skirt SVG (Bows downward during upward curtain sweep) -->
     <div class="preloader-curve-wrap">
       <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
         <path id="preloader-curve-path" d="M0,0 L1440,0 L1440,0 Q720,0 0,0 Z" fill="#FFFFFF" stroke="rgba(11,11,12,0.08)" stroke-width="2"></path>
@@ -380,9 +371,6 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       FLOATING CURSOR THUMBNAIL PREVIEW (Desktop Work List Hover)
-       ===================================================================== -->
   <div id="cursor-preview" class="hidden md:block bg-ink border border-ink/15">
     <div id="cursor-preview-inner" class="w-full h-full relative"></div>
     <div class="absolute bottom-3 right-3 bg-ink/85 backdrop-blur-md text-pure text-[11px] font-display uppercase tracking-widest px-3 py-1.5 rounded-full border border-white/15">
@@ -390,12 +378,8 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       1. TOP NAVIGATION BAR (Minimalist Sticky Header + Mobile Drawer)
-       ===================================================================== -->
   <header class="sticky top-0 z-40 bg-pure/90 backdrop-blur-md border-b border-ink/10">
     <div class="max-w-[1440px] mx-auto px-5 sm:px-10 h-20 flex items-center justify-between">
-      <!-- Brand Mark -->
       <a href="#top" class="magnetic-wrap group flex items-center gap-3.5 py-2">
         <div class="magnetic-target flex items-center gap-3">
           <div class="w-9 h-11 rounded-lg bg-slate flex items-center justify-center p-1.5 shadow-sm group-hover:bg-ink transition-colors">
@@ -414,7 +398,6 @@
         </div>
       </a>
 
-      <!-- Live KST Clock (Desktop) -->
       <div class="hidden lg:flex items-center gap-3 text-xs font-display tracking-wide text-slate bg-paper px-4 py-2 rounded-full border border-ink/10">
         <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
         <span>DAEJEON, KR</span>
@@ -422,7 +405,6 @@
         <span id="header-clock" class="text-ink font-medium">23:12 KST</span>
       </div>
 
-      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-2">
         <button type="button" onclick="replayPreloader()" class="magnetic-wrap px-3.5 py-2 text-xs font-display font-semibold uppercase tracking-wider bg-paper text-ink border border-ink rounded-full hover:bg-ink hover:text-pure transition-colors cursor-pointer" title="인트로 인사말 애니메이션 다시 재생">
           <span class="magnetic-target inline-flex items-center gap-1.5">
@@ -446,14 +428,12 @@
         </a>
       </nav>
 
-      <!-- Mobile Menu Button -->
       <button type="button" onclick="toggleMobileMenu()" aria-label="Open menu" class="md:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-pure text-xs font-display font-semibold cursor-pointer">
         <span>Menu</span>
         <span>☰</span>
       </button>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden md:hidden bg-pure border-b border-ink/12 px-5 py-6 space-y-3">
       <a href="#work" onclick="toggleMobileMenu()" class="block py-2 text-lg font-bold">Work (10)</a>
       <a href="#pipeline" onclick="toggleMobileMenu()" class="block py-2 text-lg font-bold">HI Pipeline</a>
@@ -469,12 +449,8 @@
 
   <div id="main-content-wrapper">
   <main id="top">
-    <!-- =====================================================================
-         2. EDITORIAL HERO SECTION + INTERACTIVE H SYMBOL DECODER
-         ===================================================================== -->
     <section class="max-w-[1440px] mx-auto px-5 sm:px-10 pt-14 pb-20 sm:pt-24 sm:pb-28 border-b border-ink/12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
-        <!-- Left Main Statement -->
         <div class="lg:col-span-7 xl:col-span-8 space-y-8">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-paper border border-ink/10 text-xs font-display tracking-wider uppercase text-slate">
             <span>1-Person AI Creative Studio</span>
@@ -494,7 +470,6 @@
             </span>
           </p>
 
-          <!-- CTA Row -->
           <div class="flex flex-wrap items-center gap-4 pt-2">
             <a href="#work" class="magnetic-wrap">
               <span class="magnetic-target inline-flex items-center gap-3 bg-ink text-pure px-7 py-4 rounded-full text-sm sm:text-base font-medium shadow-lg hover:bg-slate">
@@ -510,7 +485,6 @@
           </div>
         </div>
 
-        <!-- Right Interactive 'H' Symbol Decoder Widget -->
         <div class="lg:col-span-5 xl:col-span-4">
           <div class="bg-paper rounded-3xl p-6 sm:p-7 border border-ink/10 shadow-sm space-y-5">
             <div class="flex items-center justify-between">
@@ -519,7 +493,6 @@
             </div>
 
             <div class="flex items-center gap-5">
-              <!-- Interactive SVG Symbol -->
               <div class="w-28 h-40 shrink-0 rounded-2xl bg-slate p-4 flex items-center justify-center shadow-inner">
                 <svg viewBox="0 0 120 170" class="w-full h-full">
                   <g id="part-h" class="ci-part">
@@ -538,7 +511,6 @@
                 </svg>
               </div>
 
-              <!-- Description -->
               <div class="space-y-2 flex-1">
                 <p id="ci-decode-desc" class="text-xs sm:text-[13px] text-ink/80 min-h-[88px] whitespace-nowrap" style="line-height: 1.65;">
                   첫눈에는 인사말 <strong>“Hi!”</strong>로,<br />
@@ -549,7 +521,6 @@
               </div>
             </div>
 
-            <!-- Decoder Tabs -->
             <div class="grid grid-cols-2 gap-2 pt-1">
               <button type="button" onclick="highlightCI('all')" id="ci-tab-all" class="ci-btn text-left px-3 py-2 rounded-xl text-[11px] font-display font-semibold bg-ink text-pure transition cursor-pointer">
                 00 All Layers
@@ -569,7 +540,6 @@
       </div>
     </section>
 
-    <!-- Kinetic Marquee Strip -->
     <div class="py-5 border-b border-ink/12 overflow-hidden bg-paper select-none">
       <div class="marquee-track flex items-center gap-8 font-display text-sm sm:text-base tracking-widest uppercase text-slate">
         <span>100% Verbatim Original Documents</span>
@@ -591,20 +561,15 @@
       </div>
     </div>
 
-    <!-- =====================================================================
-         3. SELECTED WORK (10) INDEX SECTION
-         ===================================================================== -->
     <section id="work" class="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
-      <!-- Header & Controls -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-ink/15">
         <div>
           <p class="font-display text-xs uppercase tracking-[0.2em] text-slate mb-3">Complete Original Archive · Click Any Item to Read Full Original</p>
           <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">Selected Work (10)</h2>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <!-- HI Spectrum Filter Pills -->
-          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by HI spectrum">
+        <div class="flex flex-col items-end gap-3 w-full lg:w-auto">
+          <div class="flex flex-wrap items-center justify-end gap-2" role="tablist" aria-label="Filter projects by HI spectrum">
             <button type="button" data-filter="all" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-medium bg-ink text-pure transition cursor-pointer">
               All <span class="opacity-75 ml-1">(10)</span>
             </button>
@@ -619,19 +584,18 @@
             </button>
           </div>
 
-          <!-- View Mode Toggle -->
-          <div class="inline-flex items-center bg-paper p-1 rounded-full border border-ink/12">
-            <button type="button" id="btn-view-list" onclick="setWorkView('list')" class="px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-ink text-pure transition cursor-pointer">
+          <div id="view-toggle" class="relative inline-flex items-center bg-paper p-1 rounded-full border border-ink/12 select-none">
+            <span id="view-toggle-pill" aria-hidden="true" class="view-toggle-pill absolute top-1 bottom-1 left-0 rounded-full bg-ink pointer-events-none"></span>
+            <button type="button" id="btn-view-list" onclick="setWorkView('list')" class="relative z-10 px-3.5 py-1.5 rounded-full text-xs font-display font-medium text-pure transition-colors duration-300 cursor-pointer">
               Index List
             </button>
-            <button type="button" id="btn-view-grid" onclick="setWorkView('grid')" class="px-3.5 py-1.5 rounded-full text-xs font-display font-medium text-ink hover:text-slate transition cursor-pointer">
+            <button type="button" id="btn-view-grid" onclick="setWorkView('grid')" class="relative z-10 px-3.5 py-1.5 rounded-full text-xs font-display font-medium text-ink hover:text-slate transition-colors duration-300 cursor-pointer">
               Editorial Grid
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Table Column Header (List View) -->
       <div id="list-header" class="hidden md:grid grid-cols-12 gap-4 py-4 px-2 text-[11px] font-display uppercase tracking-widest text-slate border-b border-ink/12">
         <div class="col-span-1">Index</div>
         <div class="col-span-5">Project</div>
@@ -640,13 +604,9 @@
         <div class="col-span-1 text-right">Original</div>
       </div>
 
-      <!-- Dynamic Work Container -->
       <div id="work-container" class="divide-y divide-ink/12"></div>
     </section>
 
-    <!-- =====================================================================
-         4. ABOUT & 3-STAGE HI SPECTRUM
-         ===================================================================== -->
     <section id="about" class="bg-paper border-y border-ink/12 py-20 sm:py-28">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -660,7 +620,6 @@
               프롬프트 설계와 문해력, 합리적 서사 개념화로 AI 결과물 간의 간극을 메워 인간 주도의 일관된 퀄리티를 확보합니다. 기획·UX·사운드·영상·IP 작업을 하나의 브랜드 서사로 통합하는 1인 크리에이티브 스튜디오입니다.
             </p>
 
-            <!-- Brand Color Tokens -->
             <div class="pt-4">
               <p class="font-display text-xs uppercase tracking-widest text-slate mb-3">Design System Palette</p>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -684,9 +643,8 @@
             </div>
           </div>
 
-          <!-- 3-Stage HI Spectrum Cards -->
           <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div class="rounded-3xl bg-pure p-7 border border-ink/10 flex flex-col justify-between space-y-8">
+            <div class="rounded-3xl bg-pure p-7 border border-ink/10 flex flex-col space-y-8">
               <div>
                 <div class="flex items-center justify-between mb-6">
                   <span class="font-display text-xs uppercase tracking-widest text-slate">01 / Spectrum</span>
@@ -695,7 +653,7 @@
                 <h3 class="font-display text-2xl font-bold mb-1">Zero-AI</h3>
                 <p class="text-sm font-semibold text-slate mb-4">원천 사고 &amp; 미디어 비평</p>
                 <p class="text-sm text-ink/80 leading-relaxed break-keep">
-                  AI를 배제한 순수 기획력과, 생성된 AI 영상의 한계·서사 결함을 판독하는 비판적 안목.
+                  AI를 배제한 순수 기획력과, 생성된 AI 영상의 한계·서사 결함을 판독하는 비판적 안목
                 </p>
               </div>
               <div class="pt-4 border-t border-ink/10 text-xs text-slate space-y-1">
@@ -705,7 +663,7 @@
               </div>
             </div>
 
-            <div class="rounded-3xl bg-pure p-7 border-2 border-ink flex flex-col justify-between space-y-8">
+            <div class="rounded-3xl bg-pure p-7 border-2 border-ink flex flex-col space-y-8">
               <div>
                 <div class="flex items-center justify-between mb-6">
                   <span class="font-display text-xs uppercase tracking-widest text-slate">02 / Spectrum</span>
@@ -714,7 +672,7 @@
                 <h3 class="font-display text-2xl font-bold mb-1">Hybrid-AI</h3>
                 <p class="text-sm font-semibold text-slate mb-4">맥락 설계 &amp; 멀티모달 연출</p>
                 <p class="text-sm text-ink/80 leading-relaxed break-keep">
-                  인간의 서사·UX 설계 위에 AI를 도구로 결합해 멀티포맷 완성도를 높이는 연출 통제력.
+                  인간의 서사·UX 설계 위에 AI를 도구로 결합해 멀티포맷 완성도를 높이는 연출 통제력
                 </p>
               </div>
               <div class="pt-4 border-t border-ink/10 text-xs text-slate space-y-1">
@@ -724,7 +682,7 @@
               </div>
             </div>
 
-            <div class="rounded-3xl bg-ink text-pure p-7 flex flex-col justify-between space-y-8 shadow-xl">
+            <div class="rounded-3xl bg-ink text-pure p-7 flex flex-col space-y-8 shadow-xl">
               <div>
                 <div class="flex items-center justify-between mb-6">
                   <span class="font-display text-xs uppercase tracking-widest text-white/55">03 / Spectrum</span>
@@ -733,7 +691,7 @@
                 <h3 class="font-display text-2xl font-bold mb-1">AI-Native</h3>
                 <p class="text-sm font-semibold text-slate mb-4">세계관 &amp; 게임 IP 구축</p>
                 <p class="text-sm text-white/80 leading-relaxed break-keep">
-                  1차 사료 고증과 오리지널 설정을 기반으로 생성형 AI와 함께 독자적 IP 자산을 구축하는 프로듀싱 역량.
+                  1차 사료 고증과 오리지널 설정을 기반으로 생성형 AI와 함께 독자적 IP 자산을 구축하는 프로듀싱 역량
                 </p>
               </div>
               <div class="pt-4 border-t border-white/15 text-xs text-white/70 space-y-1">
@@ -746,9 +704,6 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         5. HI-AI 6-STAGE PRODUCING PIPELINE & 2 GUARDRAIL RULES
-         ===================================================================== -->
     <section id="pipeline" class="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-28">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
         <div>
@@ -760,7 +715,6 @@
         </p>
       </div>
 
-      <!-- 6 Stages Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
         <div class="bg-paper rounded-3xl p-7 border border-ink/10 hover:border-ink/30 transition">
           <div class="flex items-center justify-between mb-5">
@@ -823,7 +777,6 @@
         </div>
       </div>
 
-      <!-- 2 AI Control Rules Banner -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div class="rounded-3xl bg-ink text-pure p-7 sm:p-8 flex flex-col justify-between gap-4">
           <div class="flex items-center gap-3">
@@ -848,9 +801,6 @@
     </section>
   </main>
 
-  <!-- =====================================================================
-       6. CURVED DARK FOOTER (Magnetic Contact CTA + Affiliation)
-       ===================================================================== -->
   <footer id="contact" class="relative bg-ink text-pure pt-24 pb-12 mt-12 rounded-t-[2.5rem] sm:rounded-t-[4rem]">
     <div class="max-w-[1440px] mx-auto px-5 sm:px-10">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-10 pb-16 border-b border-white/15">
@@ -874,7 +824,6 @@
           </p>
         </div>
 
-        <!-- Magnetic Circular Button -->
         <div class="magnetic-wrap self-start md:self-center">
           <button type="button" onclick="copyEmail()" class="magnetic-target w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-slate hover:bg-pure hover:text-ink text-pure font-display font-semibold text-sm sm:text-base flex flex-col items-center justify-center gap-1 shadow-2xl cursor-pointer">
             <span>Get in touch</span>
@@ -883,7 +832,6 @@
         </div>
       </div>
 
-      <!-- Contact Pills -->
       <div class="py-10 flex flex-wrap items-center gap-4">
         <button type="button" onclick="copyEmail()" class="px-6 py-3.5 rounded-full border border-white/20 hover:bg-pure hover:text-ink transition text-sm font-display cursor-pointer">
           ghwlsrns03@naver.com
@@ -893,7 +841,6 @@
         </span>
       </div>
 
-      <!-- Bottom Meta Bar -->
       <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-display text-white/50">
         <div class="flex flex-wrap items-center gap-6">
           <div>
@@ -918,12 +865,8 @@
   </footer>
   </div>
 
-  <!-- =====================================================================
-       7. 100% VERBATIM ORIGINAL WORK VIEWER MODAL (PDF.js + Multi-Image Scroll)
-       ===================================================================== -->
   <div id="case-modal" onclick="handleModalBackdrop(event)" class="hidden-modal fixed inset-0 z-50 bg-ink/80 backdrop-blur-md overflow-y-auto p-2 sm:p-5 md:p-8" role="dialog" aria-modal="true">
     <div id="case-modal-panel" class="max-w-5xl mx-auto bg-paper text-ink rounded-3xl shadow-2xl overflow-hidden border border-ink/20 my-2">
-      <!-- Sticky Top Toolbar inside Modal -->
       <div class="sticky top-0 z-30 bg-paper/95 backdrop-blur-md px-4 sm:px-8 py-3.5 border-b border-ink/15 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 flex-wrap">
           <span id="modal-num" class="font-display text-xs font-bold px-3 py-1 rounded-full bg-ink text-pure">01 / 10</span>
@@ -932,11 +875,9 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <!-- Font Size Toggle -->
           <button type="button" id="btn-font-toggle" onclick="toggleDocFontSize()" class="px-3 py-1.5 rounded-full bg-pure hover:bg-ink hover:text-pure border border-ink/15 text-xs font-medium transition cursor-pointer" title="본문 글자 크기 전환">
             글자: 표준
           </button>
-          <!-- Close Button -->
           <button type="button" onclick="closeCaseModal()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-ink text-pure hover:bg-slate text-xs font-display font-semibold transition cursor-pointer">
             <span>닫기 (ESC)</span>
             <span>✕</span>
@@ -944,7 +885,6 @@
         </div>
       </div>
 
-      <!-- Viewer Mode Switcher Bar -->
       <div class="bg-pure/80 px-4 sm:px-8 py-3 border-b border-ink/10 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="tab-mode-verbatim" onclick="switchViewerMode('verbatim')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-ink text-pure transition cursor-pointer">
@@ -957,10 +897,8 @@
         <span class="text-[11px] text-slate font-medium">※ PDF 1개만으로 PC·모바일 전 페이지 세로 스크롤 및 다중 이미지 스크롤을 지원합니다.</span>
       </div>
 
-      <!-- Modal Content Body -->
       <div id="modal-body" class="p-4 sm:p-8 md:p-10 space-y-8"></div>
 
-      <!-- Previous / Next Project Cyclic Footer -->
       <div class="bg-ink text-pure px-6 sm:px-10 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <button type="button" id="modal-prev-btn" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-pure font-display text-xs sm:text-sm font-semibold transition cursor-pointer">
           ← 이전 작업물
@@ -976,11 +914,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       JAVASCRIPT: 11 PROJECTS 100% VERBATIM DATA + PDF.JS & MULTI-IMAGE VIEWER
-       ===================================================================== -->
   <script>
-    /* PDF.js Worker & CMap Configuration (Korean CJK font rendering support) */
     const PDFJS_CMAP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/';
     const PDFJS_STANDARD_FONTS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/';
     if (window.pdfjsLib) {
@@ -988,25 +922,21 @@
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    /* Global Viewer & State Variables */
     let currentProjectIndex = 0;
     let currentViewerMode = 'verbatim';
-    let currentFileSubMode = 'pdf'; // 'pdf' | 'images'
+    let currentFileSubMode = 'pdf';
     let activeAssetFileIdx = 0;
     let isLargeDocText = false;
 
-    /* Viewer Display Controls */
-    let viewerGapSeamless = false; // false: separated pages, true: seamless
-    let viewerWidthMode = 'fit';   // 'fit' (100%) | 'compact' (75%)
+    let viewerGapSeamless = false;
+    let viewerWidthMode = 'fit';
     let pdfRenderToken = 0;
     let activePageObserver = null;
 
-    /* Local Uploaded Overrides (cleared when switching projects) */
-    let localUploadedPdf = null;   // { name, data: Uint8Array }
-    let localUploadedVideo = null; // { name, url }
+    let localUploadedPdf = null;
+    let localUploadedVideo = null;
 
-    /* Behind-the-Scenes Archive Store (persisted in memory per project ID during session) */
-    const behindArchiveStore = {}; // { [projId]: [{ id, name, type, url }] }
+    const behindArchiveStore = {};
 
     function clearLocalOverrides() {
       localUploadedPdf = null;
@@ -1016,9 +946,6 @@
       }
     }
 
-    /* ---------------------------------------------------------------------
-       UNIFIED OVERLAY PREVIEW & EDITORIAL GRID CARD HELPER
-       --------------------------------------------------------------------- */
     function buildPreviewCard({ bgClass, label, badge, title, subtitle }) {
       return `
         <div class="w-full h-full ${bgClass} text-white p-6 pb-12 flex flex-col justify-between font-sans relative overflow-hidden">
@@ -1034,13 +961,7 @@
       `;
     }
 
-    /* ---------------------------------------------------------------------
-       ALL 10 PROJECTS — 100% VERBATIM UNEDITED ORIGINAL CONTENT
-       --------------------------------------------------------------------- */
     const PROJECTS = [
-      /* ===================================================================
-         01. (12) 아스트리드 린.pdf
-         =================================================================== */
       {
         id: 'catalyst-origin',
         num: '01',
@@ -1053,6 +974,16 @@
         assetImages: [
           './assets/01-astrid-01.jpg',
           './assets/01-astrid-02.jpg'
+        ],
+        behindAssets: [
+          { name: '아스트리드 린 최종본.jpg', label: '최종본 키아트 01', type: 'image', url: './assets/behind/아스트리드 린/아스트리드 린 최종본.jpg' },
+          { name: '아스트리드 린 최종본2.jpg', label: '최종본 키아트 02', type: 'image', url: './assets/behind/아스트리드 린/아스트리드 린 최종본2.jpg' },
+          { name: '아스트리드 린 정면.jpg', label: '캐릭터 3면도 — 정면', type: 'image', url: './assets/behind/아스트리드 린/아스트리드 린 정면.jpg' },
+          { name: '아스트리드 린 측면.jpg', label: '캐릭터 3면도 — 측면', type: 'image', url: './assets/behind/아스트리드 린/아스트리드 린 측면.jpg' },
+          { name: '아스트리드 린 후면.jpg', label: '캐릭터 3면도 — 후면', type: 'image', url: './assets/behind/아스트리드 린/아스트리드 린 후면.jpg' },
+          { name: '아스트리드 린 시그니처 보이스.mp3', label: '시그니처 보이스 01', type: 'audio', url: './assets/behind/아스트리드 린/아스트리드 린 시그니처 보이스.mp3' },
+          { name: '아스트리드 린 시그니처 보이스2.mp3', label: '시그니처 보이스 02', type: 'audio', url: './assets/behind/아스트리드 린/아스트리드 린 시그니처 보이스2.mp3' },
+          { name: '아스트리드 린 무기 모음.mp3', label: '전용 무기 합성 SFX 모음', type: 'audio', url: './assets/behind/아스트리드 린/아스트리드 린 무기 모음.mp3' }
         ],
         title: 'CATALYST: ORIGIN — 캐릭터 로어북 <아스트리드 린>',
         displayTitle: 'CATALYST: ORIGIN —<br />캐릭터 로어북 &lt;아스트리드 린&gt;',
@@ -1071,7 +1002,6 @@
         }),
         renderVerbatim: () => `
           <div class="space-y-8 doc-body">
-            <!-- PAGE 01 / 02 -->
             <div class="doc-sheet space-y-6">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b-2 border-ink">
                 <div>
@@ -1081,7 +1011,6 @@
                 <span class="font-display text-xs font-bold px-3 py-1 rounded-full bg-paper text-ink">PAGE 01 / 02</span>
               </div>
 
-              <!-- 기획 초록 -->
               <div class="bg-paper p-5 rounded-2xl space-y-2 text-sm leading-relaxed">
                 <p class="font-bold text-ink">■ 기획 초록 (Project Abstract)</p>
                 <p><strong>[세계관]</strong> 1522년 7월, 세계 최초의 세계 일주 귀환 항해를 마친 빅토리아호가 카보베르데 산티아고 섬에 기항했을 때 항해일지와 현지 달력 사이에 '사라진 하루(Missing Day)' 오차가 발생했다는 실존 1차 사료에서 출발한 대체 역사 해양 판타지 《카탈리스트: 오리진》의 핵심 캐릭터 로어북입니다.</p>
@@ -1089,7 +1018,6 @@
                 <p><strong>[제작]</strong> 기획자 1인이 텍스트 서사·비주얼 3면도 및 키아트·전용 무장 &lt;충무청룡언월 총검창&gt;·시그니처 보이스 2종 및 무기 합성 SFX까지 일관된 톤앤매너로 디렉팅·마스터링한 IP 바이블입니다.</p>
               </div>
 
-              <!-- ① 핵심 정체성 -->
               <div class="space-y-3">
                 <h4 class="text-lg font-bold border-l-4 border-ink pl-3">① 핵심 정체성 (Core Identity)</h4>
                 <p class="font-bold text-base text-slate">“양대양의 조류를 가르는 철벽의 통제사 (Iron Admiral of the Twin Oceans)”</p>
@@ -1101,7 +1029,6 @@
                 </ul>
               </div>
 
-              <!-- ② 캐릭터 페르소나 및 세계관 -->
               <div class="space-y-4">
                 <h4 class="text-lg font-bold border-l-4 border-ink pl-3">② 캐릭터 페르소나 및 실제 역사 기반 세계관</h4>
                 <table class="doc-table">
@@ -1116,7 +1043,6 @@
               </div>
             </div>
 
-            <!-- PAGE 02 / 02 -->
             <div class="doc-sheet space-y-6">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b-2 border-ink">
                 <h3 class="text-xl sm:text-2xl font-bold">③ 비주얼·무장 스타일링 · ④ 시그니처 사운드 · ⑤ AI 프로덕션</h3>
@@ -1133,7 +1059,6 @@
                   <li><strong>• 시그니처 무장 &lt;충무청룡언월 총검창&gt;:</strong> 언월도의 반달형 대도와 거북선 함포에서 영감을 받은 대구경 총열·광학 조준경이 일체화된 하이브리드 장병기.</li>
                 </ul>
 
-                <!-- 컬러 팔레트 -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                   <div class="p-3 rounded-xl bg-[#141C2E] text-white"><p class="text-xs font-bold">Admiral Navy</p><p class="font-mono text-[11px] opacity-80">#141C2E</p></div>
                   <div class="p-3 rounded-xl bg-[#B08D57] text-white"><p class="text-xs font-bold">Compass Bronze</p><p class="font-mono text-[11px] opacity-90">#B08D57</p></div>
@@ -1166,9 +1091,6 @@
         `
       },
 
-      /* ===================================================================
-         02. (9) KnA 사업제안서.pdf
-         =================================================================== */
       {
         id: 'kna-proposal',
         num: '02',
@@ -1184,6 +1106,9 @@
           './assets/02-kna-proposal-03.jpg',
           './assets/02-kna-proposal-04.jpg',
           './assets/02-kna-proposal-05.jpg'
+        ],
+        behindAssets: [
+          { name: 'KA-poster.png', label: 'K&A 공식 홍보 포스터', type: 'image', url: './assets/behind/KA-poster.png' }
         ],
         title: 'K&A 사업제안서 — K(orea)uestion & Answer',
         category: 'Product & UX Strategy',
@@ -1201,7 +1126,6 @@
         }),
         renderVerbatim: () => `
           <div class="space-y-8 doc-body">
-            <!-- PAGE 01 & 02: 표지 및 목차 -->
             <div class="doc-sheet space-y-6">
               <div class="flex justify-between items-center pb-4 border-b-2 border-ink">
                 <span class="font-display text-xs uppercase tracking-widest text-slate">BUSINESS PROPOSAL · K&amp;A</span>
@@ -1221,7 +1145,6 @@
               </div>
             </div>
 
-            <!-- PAGE 03 -->
             <div class="doc-sheet space-y-6">
               <div class="flex justify-between items-center pb-4 border-b-2 border-ink">
                 <h3 class="text-xl font-bold">시장 분석 · 타깃 사용자 · 핵심 제안</h3>
@@ -1267,7 +1190,6 @@
               </div>
             </div>
 
-            <!-- PAGE 04 -->
             <div class="doc-sheet space-y-6">
               <div class="flex justify-between items-center pb-4 border-b-2 border-ink">
                 <h3 class="text-xl font-bold">온보딩 튜토리얼 (6단계) &amp; 사용자 태스크 플로우</h3>
@@ -1310,7 +1232,6 @@
               </div>
             </div>
 
-            <!-- PAGE 05 -->
             <div class="doc-sheet space-y-6">
               <div class="flex justify-between items-center pb-4 border-b-2 border-ink">
                 <h3 class="text-xl font-bold">시스템 아키텍처 · 기술 구조 명세 · 기대효과</h3>
@@ -1343,9 +1264,6 @@
         `
       },
 
-      /* ===================================================================
-         03. (10-1)~(10-3) 카드뉴스 3종.pdf
-         =================================================================== */
       {
         id: 'kna-cardnews',
         num: '03',
@@ -1365,6 +1283,9 @@
           './assets/03-cardnews-05.jpg',
           './assets/03-cardnews-06.jpg'
         ],
+        behindAssets: [
+          { name: 'KA-poster.png', label: 'K&A 공식 홍보 포스터', type: 'image', url: './assets/behind/KA-poster.png' }
+        ],
         title: 'K&A 멀티포맷 콘텐츠 마케팅 패키지 (카드뉴스 3종 · 총 18컷)',
         displayTitle: 'K&amp;A 멀티포맷 콘텐츠 마케팅 패키지<br />(카드뉴스 3종 · 총 18컷)',
         category: 'Content Marketing',
@@ -1382,7 +1303,6 @@
         }),
         renderVerbatim: () => `
           <div class="space-y-6 doc-body">
-            <!-- Sub-deck Switcher -->
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="switchCardFormat('guide')" id="card-tab-guide" class="card-tab px-4 py-2 rounded-full text-xs font-semibold bg-ink text-pure cursor-pointer">
                 카드뉴스_설명형 (6컷 전문)
@@ -1395,7 +1315,6 @@
               </button>
             </div>
 
-            <!-- 설명형 전문 -->
             <div id="card-panel-guide" class="doc-sheet space-y-5">
               <div class="flex justify-between items-center pb-3 border-b-2 border-ink">
                 <h3 class="text-xl font-bold">카드뉴스_설명형 — K&amp;A GUIDE (총 6장)</h3>
@@ -1414,7 +1333,6 @@
               </table>
             </div>
 
-            <!-- 스토리텔링형 전문 -->
             <div id="card-panel-story" class="hidden doc-sheet space-y-5">
               <div class="flex justify-between items-center pb-3 border-b-2 border-ink">
                 <h3 class="text-xl font-bold">카드뉴스_스토리텔링형 — 유학생 천하오의 이야기 (총 6장)</h3>
@@ -1433,7 +1351,6 @@
               </table>
             </div>
 
-            <!-- 컷툰형 전문 -->
             <div id="card-panel-toon" class="hidden doc-sheet space-y-5">
               <div class="flex justify-between items-center pb-3 border-b-2 border-ink">
                 <h3 class="text-xl font-bold">카드뉴스_컷툰형 — 응우옌 티린 &amp; 천하오 웹툰 (총 6장)</h3>
@@ -1455,9 +1372,6 @@
         `
       },
 
-      /* ===================================================================
-         04. (7) 스냅바우 스토리보드.pdf
-         =================================================================== */
       {
         id: 'snapbow-storyboard',
         num: '04',
@@ -1492,7 +1406,6 @@
         }),
         renderVerbatim: () => `
           <div class="space-y-8 doc-body">
-            <!-- 표지 및 작품 개요 -->
             <div class="doc-sheet space-y-6">
               <div class="flex justify-between items-center pb-4 border-b-2 border-ink">
                 <div>
@@ -1514,7 +1427,6 @@
               </table>
             </div>
 
-            <!-- 전체 씬별 스토리보드 원문 -->
             <div class="doc-sheet space-y-6">
               <h4 class="text-lg font-bold border-l-4 border-ink pl-3">전체 씬별 스토리보드 명세 (S#01 ~ S#06)</h4>
               <table class="doc-table">
@@ -1564,9 +1476,6 @@
         `
       },
 
-      /* ===================================================================
-         05. (8) 스냅바우_오디오폴리 보드.pdf & (8-1) 스냅바우_숏폼.mp4
-         =================================================================== */
       {
         id: 'snapbow-foley',
         num: '05',
@@ -1585,6 +1494,9 @@
           './assets/05-foley-05.jpg',
           './assets/05-foley-06.jpg'
         ],
+        behindAssets: [
+          { name: 'Snapbow_full edition.mp3', label: '스냅바우 풀 에디션 오디오 (02:17)', type: 'audio', url: './assets/behind/Snapbow_full edition.mp3' }
+        ],
         title: 'SNAPBOW: Audio Foley Edition & 77초 숏폼 쇼릴',
         displayTitle: 'SNAPBOW: Audio Foley Edition &amp;<br />77초 숏폼 쇼릴',
         category: 'Sound Design & Showreel',
@@ -1602,7 +1514,6 @@
         }),
         renderVerbatim: () => `
           <div class="space-y-8 doc-body">
-            <!-- 내장 비디오/로컬 MP4 플레이어 박스 -->
             <div class="doc-sheet bg-ink text-pure space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -1619,7 +1530,6 @@
               </video>
             </div>
 
-            <!-- 스냅바우_오디오폴리 보드 6페이지 원문 전체 -->
             <div class="doc-sheet space-y-6">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b-2 border-ink">
                 <div>
@@ -1675,9 +1585,6 @@
         `
       },
 
-      /* ===================================================================
-         06. (6) 디카시집.pdf
-         =================================================================== */
       {
         id: 'dica-poem-book',
         num: '06',
@@ -1713,7 +1620,6 @@
         }),
         renderVerbatim: () => `
           <div class="space-y-8 doc-body">
-            <!-- 표지 & 서문 -->
             <div class="doc-sheet space-y-6">
               <div class="flex justify-between items-center pb-4 border-b-2 border-ink">
                 <div>
@@ -1734,9 +1640,7 @@
               </div>
             </div>
 
-            <!-- 1장 ~ 5장 전문 -->
             <div class="doc-sheet space-y-8">
-              <!-- 1장 -->
               <div class="pb-6 border-b border-ink/15 space-y-3">
                 <div class="flex justify-between items-center"><span class="font-display text-xs font-bold text-slate">1장 · 주제: 소리 (Sound)</span><span class="text-xs text-slate">피사체: 하늘을 가로지르는 전선과 흰 구름</span></div>
                 <h4 class="text-xl font-bold">하늘에 그린 오선지</h4>
@@ -1750,7 +1654,6 @@
                 </div>
               </div>
 
-              <!-- 2장 -->
               <div class="pb-6 border-b border-ink/15 space-y-3">
                 <div class="flex justify-between items-center"><span class="font-display text-xs font-bold text-slate">2장 · 주제: 사진 (Photography)</span><span class="text-xs text-slate">피사체: 밤하늘 짙은 구름 사이 달빛</span></div>
                 <h4 class="text-xl font-bold">유리에 맺힌 달빛</h4>
@@ -1764,7 +1667,6 @@
                 </div>
               </div>
 
-              <!-- 3장 -->
               <div class="pb-6 border-b border-ink/15 space-y-3">
                 <div class="flex justify-between items-center"><span class="font-display text-xs font-bold text-slate">3장 · 주제: 저장 (Storage)</span><span class="text-xs text-slate">피사체: 거목 틈새의 청설모</span></div>
                 <h4 class="text-xl font-bold">거목 속 잔상</h4>
@@ -1778,7 +1680,6 @@
                 </div>
               </div>
 
-              <!-- 4장 -->
               <div class="pb-6 border-b border-ink/15 space-y-3">
                 <div class="flex justify-between items-center"><span class="font-display text-xs font-bold text-slate">4장 · 주제: 감정 (Emotion)</span><span class="text-xs text-slate">피사체: 유리잔 물속에서 다시 자라는 대파</span></div>
                 <h4 class="text-xl font-bold">잘린 마디에서 자라나는 온도</h4>
@@ -1792,7 +1693,6 @@
                 </div>
               </div>
 
-              <!-- 5장 & 판권기 -->
               <div class="space-y-3">
                 <div class="flex justify-between items-center"><span class="font-display text-xs font-bold text-slate">5장 · 주제: 미래의 멀티미디어 (Future Multimedia)</span><span class="text-xs text-slate">피사체: 야간 하천 LED 징검다리</span></div>
                 <h4 class="text-xl font-bold">빛으로 건너는 차원</h4>
@@ -1814,9 +1714,6 @@
         `
       },
 
-      /* ===================================================================
-         07. (5) 백제문화제 협력제안서.docx
-         =================================================================== */
       {
         id: 'baekje-cjenm',
         num: '07',
@@ -1899,9 +1796,6 @@
         `
       },
 
-      /* ===================================================================
-         08. (4) 대전 빵빵 스크립트.docx
-         =================================================================== */
       {
         id: 'daejeon-rebranding',
         num: '08',
@@ -1916,6 +1810,7 @@
           './assets/08-daejeon-02.jpg'
         ],
         title: '대전시 리브랜딩 3분 홍보영상 시나리오 — 대전시: 변화하는 대전',
+        displayTitle: '대전시 리브랜딩 3분 홍보영상 시나리오 —<br />대전시: 변화하는 대전',
         category: 'Commercial Script',
         role: '크리에이티브 콘셉트·카피라이팅·180초 8구간 타임라인 스크립트',
         year: '2026',
@@ -1938,7 +1833,6 @@
                 <p class="text-sm text-slate mt-1">핵심 카피: “네가 알던 그 노잼 대전이 아니다” · 6가지 중의적 ‘빵’ 언어유희 리브랜딩</p>
               </div>
 
-              <!-- 홍보 시나리오 구성 참고 표 -->
               <div class="space-y-3">
                 <h4 class="text-lg font-bold border-l-4 border-ink pl-3">1. 홍보 시나리오 구성 참고 기준</h4>
                 <table class="doc-table">
@@ -1956,7 +1850,6 @@
                 </table>
               </div>
 
-              <!-- 8구간 제작 시나리오 전문 -->
               <div class="space-y-3">
                 <h4 class="text-lg font-bold border-l-4 border-ink pl-3">2. 5단계 구조 기반 8구간 제작 시나리오 전문 (총 180초)</h4>
                 <table class="doc-table">
@@ -2025,9 +1918,6 @@
         `
       },
 
-      /* ===================================================================
-         09. (11) X콘다 작품리뷰.pdf
-         =================================================================== */
       {
         id: 'xconda-review',
         num: '09',
@@ -2064,7 +1954,6 @@
                 <p class="text-sm text-slate mt-1">목차: 01. &lt;COLD SIGHT&gt; · 02. &lt;목구령포도청&gt; · 03. &lt;씨앗전쟁&gt; · 04. &lt;이상한 나라의 이엘&gt; · 05. &lt;미르에 반하다&gt;</p>
               </div>
 
-              <!-- 1. COLD SIGHT -->
               <div class="pb-6 border-b border-ink/15 space-y-2.5 text-sm leading-relaxed">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                   <h4 class="text-lg font-bold">01. &lt;COLD SIGHT&gt; — 아포칼립스 트레일러 리뷰</h4>
@@ -2074,7 +1963,6 @@
                 <p><strong>• 비판적 분석 및 한계:</strong> 짧은 러닝타임 안에 AI 로봇의 반란, 좀비 아포칼립스, 남극 탐사 설정 등 이질적인 장르 요소들이 과도하게 혼재되면서 서사적 응집력이 떨어지고 핵심 갈등 구조가 흐려집니다. 또한 한국인 인물의 이목구비와 표정 근육 묘사에서 생성형 AI 고유의 어색함이 노출되어 감정 이입을 일부 저해합니다.</p>
               </div>
 
-              <!-- 2. 목구령포도청 -->
               <div class="pb-6 border-b border-ink/15 space-y-2.5 text-sm leading-relaxed">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                   <h4 class="text-lg font-bold">02. &lt;목구령포도청&gt; — 조선 시대 코미디 요괴 수사극 리뷰</h4>
@@ -2084,7 +1972,6 @@
                 <p><strong>• 비판적 분석 및 한계:</strong> 코미디를 강조하기 위한 과장된 극단적 표정 변화에서 캐릭터 얼굴 일관성이 흔들리며, 한국의 산지와 바위·수목 등 자연물 배경의 CG 질감이 인위적으로 도드라집니다. 나아가 사건의 흥미 위주 전개에 비해 작품 전체를 관통하는 작가적 주제의식이 부재한 점이 아쉬움으로 남습니다.</p>
               </div>
 
-              <!-- 3. 씨앗전쟁 -->
               <div class="pb-6 border-b border-ink/15 space-y-2.5 text-sm leading-relaxed">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                   <h4 class="text-lg font-bold">03. &lt;씨앗전쟁&gt; — 조선 판타지 3D 애니메이션 리뷰</h4>
@@ -2094,7 +1981,6 @@
                 <p><strong>• 비판적 분석 및 한계:</strong> 실사 화풍에 비해 비실사 3D 애니메이션 스타일에서는 캐릭터의 관절 움직임과 렌더링 질감의 미세한 불균형이 관객의 눈에 훨씬 더 또렷하게 포착됩니다. 또한 비교적 캐주얼한 3D 애니 화풍 위에 과도하게 직접적인 유혈 연출이 결합되면서 시각적 톤앤매너의 부조화가 발생합니다.</p>
               </div>
 
-              <!-- 4. 이상한 나라의 이엘 -->
               <div class="pb-6 border-b border-ink/15 space-y-2.5 text-sm leading-relaxed">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                   <h4 class="text-lg font-bold">04. &lt;이상한 나라의 이엘&gt; — 현대 판타지 숏필름 리뷰</h4>
@@ -2104,7 +1990,6 @@
                 <p><strong>• 비판적 분석 및 한계:</strong> 인물이 사물을 쥐거나 공간과 상호작용할 때 물리적 충돌(Collision) 처리가 부자연스러운 장면들이 존재하며, 내레이션 및 대사에 사용된 AI 음성(TTS)의 기계적인 억양과 호흡 부재가 서정적인 화면의 몰입도를 반감시킵니다.</p>
               </div>
 
-              <!-- 5. 미르에 반하다 -->
               <div class="space-y-2.5 text-sm leading-relaxed">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                   <h4 class="text-lg font-bold">05. &lt;미르에 반하다&gt; — SF 휴머노이드 숏스토리 리뷰</h4>
@@ -2118,9 +2003,6 @@
         `
       },
 
-      /* ===================================================================
-         10. (3) 하수구와 온난화.docx
-         =================================================================== */
       {
         id: 'drain-warming',
         num: '10',
@@ -2132,6 +2014,9 @@
         ],
         assetImages: [
           './assets/11-drain-01.jpg'
+        ],
+        behindAssets: [
+          { name: '온난화 참고 사진.jpg', label: '하수구와 온난화 참고 사진', type: 'image', url: './assets/behind/온난화 참고 사진.jpg' }
         ],
         title: '하수구와 온난화',
         category: 'Ambient Campaign',
@@ -2170,9 +2055,6 @@
       }
     ];
 
-    /* ---------------------------------------------------------------------
-       RENDER WORK LIST & GRID
-       --------------------------------------------------------------------- */
     let currentFilter = 'all';
     let currentView = 'list';
 
@@ -2269,7 +2151,6 @@
       }
     }
 
-    /* Filter Pills */
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         currentFilter = btn.dataset.filter || 'all';
@@ -2282,24 +2163,40 @@
       });
     });
 
+    function updateViewTogglePill(instant = false) {
+      const pill = document.getElementById('view-toggle-pill');
+      const activeBtn = document.getElementById(currentView === 'list' ? 'btn-view-list' : 'btn-view-grid');
+      if (!pill || !activeBtn) return;
+
+      if (instant) {
+        pill.style.transition = 'none';
+      }
+      pill.style.width = `${activeBtn.offsetWidth}px`;
+      pill.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+      if (instant) {
+        pill.getBoundingClientRect();
+        pill.style.transition = '';
+      }
+    }
+
     function setWorkView(view) {
       currentView = view;
       const btnList = document.getElementById('btn-view-list');
       const btnGrid = document.getElementById('btn-view-grid');
       if (btnList && btnGrid) {
         if (view === 'list') {
-          btnList.className = 'px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-ink text-pure transition cursor-pointer';
-          btnGrid.className = 'px-3.5 py-1.5 rounded-full text-xs font-display font-medium text-ink hover:text-slate transition cursor-pointer';
+          btnList.className = 'relative z-10 px-3.5 py-1.5 rounded-full text-xs font-display font-medium text-pure transition-colors duration-300 cursor-pointer';
+          btnGrid.className = 'relative z-10 px-3.5 py-1.5 rounded-full text-xs font-display font-medium text-ink hover:text-slate transition-colors duration-300 cursor-pointer';
         } else {
-          btnGrid.className = 'px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-ink text-pure transition cursor-pointer';
-          btnList.className = 'px-3.5 py-1.5 rounded-full text-xs font-display font-medium text-ink hover:text-slate transition cursor-pointer';
+          btnGrid.className = 'relative z-10 px-3.5 py-1.5 rounded-full text-xs font-display font-medium text-pure transition-colors duration-300 cursor-pointer';
+          btnList.className = 'relative z-10 px-3.5 py-1.5 rounded-full text-xs font-display font-medium text-ink hover:text-slate transition-colors duration-300 cursor-pointer';
         }
       }
+      updateViewTogglePill(false);
       hideCursorPreview();
       renderWorks();
     }
 
-    /* Cursor Preview */
     let mouseX = 0;
     let mouseY = 0;
     let currentX = 0;
@@ -2331,7 +2228,6 @@
       if (cursorPreview) cursorPreview.classList.remove('active');
     }
 
-    /* CI Decoder */
     function highlightCI(mode) {
       const partH = document.getElementById('part-h');
       const partN = document.getElementById('part-n');
@@ -2373,9 +2269,6 @@
       }
     }
 
-    /* ---------------------------------------------------------------------
-       ORIGINAL DOCUMENT VIEWER MODAL CONTROLS (PDF.js + Multi-Image Scroll)
-       --------------------------------------------------------------------- */
     function openCaseModal(idx) {
       currentProjectIndex = idx;
       currentViewerMode = 'verbatim';
@@ -2567,6 +2460,8 @@
         if (tabVerbatim) tabVerbatim.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-paper text-ink border border-ink/15 hover:border-ink transition cursor-pointer';
 
         const assetFiles = proj.assetFiles || [];
+        const behindCount = (proj.behindAssets ? proj.behindAssets.length : 0)
+          + (behindArchiveStore[proj.id] ? behindArchiveStore[proj.id].length : 0);
         const filePillsHtml = assetFiles.length > 1
           ? `<div class="flex flex-wrap items-center gap-1.5 pt-1">
               <span class="text-[11px] font-display uppercase tracking-wider text-slate mr-1">Files:</span>
@@ -2580,7 +2475,6 @@
 
         bodyEl.innerHTML = `
           <div class="doc-sheet space-y-5">
-            <!-- Header + Upload -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-ink/15">
               <div class="space-y-1.5">
                 <span class="font-display text-xs uppercase tracking-widest text-slate">PDF.JS ALL-PAGE SCROLL &amp; MULTI-IMAGE VIEWER</span>
@@ -2592,19 +2486,18 @@
               </div>
 
               <label class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink hover:bg-slate text-pure text-xs font-semibold cursor-pointer transition shadow">
-                <span>📂 내 PC 파일 선택 (PDF / 이미지 여러 장 / MP4)</span>
-                <input type="file" multiple accept=".pdf,.mp4,.webm,.png,.jpg,.jpeg,.webp" onchange="handleLocalOriginalUpload(event)" class="hidden" />
+                <span>📂 내 PC 파일 선택 (PDF / 이미지 / MP3 / MP4)</span>
+                <input type="file" multiple accept=".pdf,.mp4,.webm,.mp3,.wav,.m4a,.ogg,audio/*,.png,.jpg,.jpeg,.webp" onchange="handleLocalOriginalUpload(event)" class="hidden" />
               </label>
             </div>
 
-            <!-- Sub-mode Tabs & Viewer Controls Toolbar -->
             <div class="flex flex-wrap items-center justify-between gap-3 bg-paper/75 border border-ink/10 rounded-2xl px-4 py-2.5">
               <div class="flex flex-wrap items-center gap-2">
                 <button type="button" id="subtab-file-pdf" onclick="switchFileSubMode('pdf')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-pure transition cursor-pointer">
                   원본 PDF
                 </button>
                 <button type="button" id="subtab-file-images" onclick="switchFileSubMode('images')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-paper text-ink border border-ink/15 hover:border-ink transition cursor-pointer">
-                  비하인드 아카이브
+                  비하인드 아카이브${behindCount > 0 ? ` (${behindCount})` : ''}
                 </button>
               </div>
 
@@ -2622,7 +2515,6 @@
               </div>
             </div>
 
-            <!-- Scrollable Stage -->
             <div id="direct-file-stage" class="scroll-viewer-stage w-full rounded-2xl border border-ink/15 bg-[#E6E3DD] p-3 sm:p-5">
               <div class="py-16 text-center text-sm text-slate">불러오는 중...</div>
             </div>
@@ -2645,7 +2537,6 @@
         return;
       }
 
-      /* Sub-mode: Single PDF.js or MP4 */
       if (localUploadedVideo) {
         if (counter) counter.textContent = 'VIDEO';
         stage.innerHTML = `
@@ -2823,9 +2714,27 @@
 
     function renderMultiImageStage(proj, stage, counter) {
       disconnectPageObserver();
-      const uploadedItems = behindArchiveStore[proj.id] || [];
-      const total = uploadedItems.length;
+      const builtInItems = (proj.behindAssets || []).map((item, idx) => ({
+        id: `builtin-${proj.id}-${idx}`,
+        name: item.name,
+        label: item.label || item.name,
+        type: item.type,
+        url: encodeURI(item.url),
+        isBuiltIn: true
+      }));
+      const uploadedItems = (behindArchiveStore[proj.id] || []).map(item => ({
+        ...item,
+        label: item.name,
+        isBuiltIn: false
+      }));
+      const allItems = [...builtInItems, ...uploadedItems];
+      const total = allItems.length;
       const pad = (n) => String(n).padStart(2, '0');
+
+      const tabBtn = document.getElementById('subtab-file-images');
+      if (tabBtn) {
+        tabBtn.textContent = total > 0 ? `비하인드 아카이브 (${total})` : '비하인드 아카이브';
+      }
 
       if (!total) {
         if (counter) counter.textContent = '00 / 00';
@@ -2836,13 +2745,13 @@
               <p class="font-display text-xs uppercase tracking-widest text-slate">BEHIND ARCHIVE · 부가 자료 아카이브</p>
               <h4 class="text-lg font-bold text-ink">${proj.cleanName} — 비하인드 아카이브</h4>
               <p class="text-xs sm:text-sm text-ink/70 leading-relaxed break-keep">
-                관련된 부가 자료(작업 과정, 스케치, 레퍼런스 이미지, 영상 등)를 업로드하여 세로 스크롤로 아카이빙할 수 있습니다.
+                관련된 부가 자료(작업 과정, 스케치, 레퍼런스 이미지, 오디오, 영상 등)를 업로드하여 세로 스크롤로 아카이빙할 수 있습니다.
               </p>
             </div>
             <div class="pt-1">
               <label class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink hover:bg-slate text-pure text-xs sm:text-sm font-semibold cursor-pointer transition shadow">
-                <span>+ 부가 자료 업로드 (이미지 · 영상 · PDF 다중 선택)</span>
-                <input type="file" multiple accept="image/*,video/*,.pdf" onchange="handleBehindArchiveUpload(event)" class="hidden" />
+                <span>+ 부가 자료 업로드 (이미지 · 오디오 · 영상 · PDF)</span>
+                <input type="file" multiple accept="image/*,audio/*,.mp3,.wav,.m4a,.ogg,video/*,.pdf" onchange="handleBehindArchiveUpload(event)" class="hidden" />
               </label>
             </div>
           </div>
@@ -2858,27 +2767,49 @@
           <div class="flex items-center gap-2">
             <label class="px-3 py-1 rounded-full bg-ink hover:bg-slate text-pure text-[11px] font-semibold cursor-pointer transition">
               + 자료 추가
-              <input type="file" multiple accept="image/*,video/*,.pdf" onchange="handleBehindArchiveUpload(event)" class="hidden" />
+              <input type="file" multiple accept="image/*,audio/*,.mp3,.wav,.m4a,.ogg,video/*,.pdf" onchange="handleBehindArchiveUpload(event)" class="hidden" />
             </label>
-            <button type="button" onclick="clearBehindArchive('${proj.id}')" class="px-3 py-1 rounded-full bg-pure hover:bg-red-600 hover:text-pure border border-ink/15 text-[11px] font-semibold transition cursor-pointer">
-              전체 비우기
-            </button>
+            ${uploadedItems.length > 0 ? `
+              <button type="button" onclick="clearBehindArchive('${proj.id}')" class="px-3 py-1 rounded-full bg-pure hover:bg-red-600 hover:text-pure border border-ink/15 text-[11px] font-semibold transition cursor-pointer">
+                추가 업로드 비우기
+              </button>
+            ` : ''}
           </div>
         </div>
         <div id="viewer-pages-stack" class="mx-auto flex flex-col items-center space-y-4 sm:space-y-5">
-          ${uploadedItems.map((item, i) => `
+          ${allItems.map((item, i) => `
             <div class="viewer-page-frame w-full rounded-xl overflow-hidden bg-white shadow-md border border-ink/10" data-page="${i + 1}">
-              <div class="flex items-center justify-between px-4 py-2.5 bg-paper/70 border-b border-ink/10 text-xs">
-                <span class="font-medium text-ink truncate pr-3">${pad(i + 1)}. ${item.name}</span>
-                <button type="button" onclick="removeBehindArchiveItem('${proj.id}', '${item.id}')" class="shrink-0 w-6 h-6 rounded-full bg-pure hover:bg-ink hover:text-pure border border-ink/15 flex items-center justify-center text-[11px] transition cursor-pointer" title="자료 삭제">
-                  ✕
-                </button>
+              <div class="flex items-center justify-between px-4 py-2.5 bg-paper/70 border-b border-ink/10 text-xs gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="shrink-0 font-display text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${item.type === 'audio' ? 'bg-ink text-pure' : 'bg-pure text-slate border border-ink/15'}">
+                    ${item.type === 'audio' ? 'AUDIO' : item.type === 'video' ? 'VIDEO' : item.type === 'pdf' ? 'PDF' : 'IMAGE'}
+                  </span>
+                  <span class="font-semibold text-ink truncate">${pad(i + 1)}. ${item.label}</span>
+                  ${item.label !== item.name ? `<span class="hidden sm:inline font-mono text-[11px] text-slate truncate">(${item.name})</span>` : ''}
+                </div>
+                ${!item.isBuiltIn ? `
+                  <button type="button" onclick="removeBehindArchiveItem('${proj.id}', '${item.id}')" class="shrink-0 w-6 h-6 rounded-full bg-pure hover:bg-ink hover:text-pure border border-ink/15 flex items-center justify-center text-[11px] transition cursor-pointer" title="자료 삭제">
+                    ✕
+                  </button>
+                ` : ''}
               </div>
-              ${item.type === 'video'
-                ? `<video controls playsinline class="w-full max-h-[65vh] bg-black" src="${item.url}"></video>`
-                : item.type === 'pdf'
-                  ? `<iframe title="${item.name}" src="${item.url}" class="w-full h-[65vh] bg-white"></iframe>`
-                  : `<img src="${item.url}" alt="${item.name}" loading="lazy" class="w-full h-auto block" />`
+              ${item.type === 'audio'
+                ? `
+                  <div class="p-5 sm:p-6 bg-ink text-pure space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span class="font-display uppercase tracking-widest text-white/60">BEHIND AUDIO TRACK</span>
+                      <span class="font-mono text-white/75">${item.name}</span>
+                    </div>
+                    <audio controls preload="metadata" class="w-full" src="${item.url}">
+                      브라우저가 오디오 재생을 지원하지 않습니다.
+                    </audio>
+                  </div>
+                `
+                : item.type === 'video'
+                  ? `<video controls playsinline class="w-full max-h-[65vh] bg-black" src="${item.url}"></video>`
+                  : item.type === 'pdf'
+                    ? `<iframe title="${item.name}" src="${item.url}" class="w-full h-[65vh] bg-white"></iframe>`
+                    : `<img src="${item.url}" alt="${item.label}" loading="lazy" class="w-full h-auto block" />`
               }
             </div>
           `).join('')}
@@ -2899,11 +2830,14 @@
       if (!behindArchiveStore[proj.id]) behindArchiveStore[proj.id] = [];
 
       files.forEach(file => {
-        const type = file.type.startsWith('video/')
-          ? 'video'
-          : (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf'))
-            ? 'pdf'
-            : 'image';
+        const lower = file.name.toLowerCase();
+        const type = (file.type.startsWith('audio/') || /\.(mp3|wav|m4a|ogg)$/.test(lower))
+          ? 'audio'
+          : file.type.startsWith('video/')
+            ? 'video'
+            : (file.type === 'application/pdf' || lower.endsWith('.pdf'))
+              ? 'pdf'
+              : 'image';
         behindArchiveStore[proj.id].push({
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
           name: file.name,
@@ -2949,7 +2883,6 @@
       const stage = document.getElementById('direct-file-stage');
       if (!stage) return;
 
-      /* Case 1: PDF selected -> PDF.js all-page vertical scroll */
       const pdfFile = files.find(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
       if (pdfFile) {
         clearLocalOverrides();
@@ -2968,7 +2901,6 @@
         return;
       }
 
-      /* Case 2: Video selected */
       const videoFile = files.find(f => f.type.startsWith('video/'));
       if (videoFile) {
         clearLocalOverrides();
@@ -2982,9 +2914,12 @@
         return;
       }
 
-      /* Case 3: One or more Images selected -> Add to Behind Archive */
-      const imageFiles = files.filter(f => f.type.startsWith('image/'));
-      if (imageFiles.length) {
+      const behindFiles = files.filter(f =>
+        f.type.startsWith('image/') ||
+        f.type.startsWith('audio/') ||
+        /\.(mp3|wav|m4a|ogg)$/i.test(f.name)
+      );
+      if (behindFiles.length) {
         handleBehindArchiveUpload(event);
       }
     }
@@ -3032,7 +2967,12 @@
       pdfRenderToken++;
       disconnectPageObserver();
       const modal = document.getElementById('case-modal');
-      if (modal) modal.classList.add('hidden-modal');
+      if (modal) {
+        modal.querySelectorAll('audio, video').forEach(media => {
+          try { media.pause(); } catch (e) {}
+        });
+        modal.classList.add('hidden-modal');
+      }
       document.body.style.overflow = '';
     }
 
@@ -3044,7 +2984,6 @@
       if (e.key === 'Escape') closeCaseModal();
     });
 
-    /* Magnetic Buttons & Utilities */
     document.querySelectorAll('.magnetic-wrap').forEach(wrap => {
       const target = wrap.querySelector('.magnetic-target');
       if (!target) return;
@@ -3073,9 +3012,7 @@
         const fClock = document.getElementById('footer-clock');
         if (hClock) hClock.textContent = kstTime;
         if (fClock) fClock.textContent = kstTime;
-      } catch (err) {
-        /* Fallback ignored */
-      }
+      } catch (err) {}
     }
     updateClocks();
     setInterval(updateClocks, 15000);
@@ -3088,9 +3025,7 @@
       tempInput.select();
       try {
         document.execCommand('copy');
-      } catch (err) {
-        /* Fallback ignored */
-      }
+      } catch (err) {}
       document.body.removeChild(tempInput);
 
       const toast = document.getElementById('copy-toast');
@@ -3100,9 +3035,6 @@
       }
     }
 
-    /* ---------------------------------------------------------------------
-       ENTRY PRELOADER CONTROLLER (Dennis Snellenberg Greetings -> "• HI" -> CI Logo)
-       --------------------------------------------------------------------- */
     let preloaderTimers = [];
     let preloaderFinished = false;
 
@@ -3139,13 +3071,11 @@
       if (dotEl) dotEl.style.transform = 'scale(1)';
       if (curvePath) curvePath.setAttribute('d', 'M0,0 L1440,0 L1440,0 Q720,0 0,0 Z');
 
-      /* Step 1 (0.06s): Soft fade-in on "• Hello" (English) */
       preloaderTimers.push(setTimeout(() => {
         greetingStage.style.opacity = '1';
         greetingStage.style.transform = 'translateY(0)';
       }, 60));
 
-      /* Step 2 (0.48s - 1.68s): Multilingual greetings */
       const greetings = [
         '안녕하세요',
         'こんにちは',
@@ -3167,7 +3097,6 @@
         elapsed += stepInterval;
       });
 
-      /* Step 3 (1.68s): Final greeting lands on bold "• HI" */
       preloaderTimers.push(setTimeout(() => {
         wordEl.textContent = 'HI';
         wordEl.classList.remove('font-normal', 'tracking-tight');
@@ -3175,20 +3104,17 @@
         if (dotEl) dotEl.style.transform = 'scale(1.25)';
       }, elapsed));
 
-      /* Step 4 (2.06s): Morph "• HI" directly into Hojin's Personal CI 'H' Logo Mark */
       const morphTime = elapsed + 380;
       preloaderTimers.push(setTimeout(() => {
         greetingStage.classList.add('morph-out');
         logoStage.classList.add('morph-in');
       }, morphTime));
 
-      /* Step 5 (2.91s): Bow curved bottom edge & sweep white curtain upward to reveal Hero */
       const liftTime = morphTime + 850;
       preloaderTimers.push(setTimeout(() => {
         finishPreloaderLift();
       }, liftTime));
 
-      /* Fail-safe hard unlock (4.2s) */
       preloaderTimers.push(setTimeout(() => {
         if (!preloaderFinished) finishPreloaderLift();
       }, 4200));
@@ -3227,8 +3153,13 @@
       runEntryPreloader();
     }
 
-    /* Initial Render & Start Intro Preloader */
     renderWorks();
+    updateViewTogglePill(true);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => updateViewTogglePill(true));
+    }
+    window.addEventListener('load', () => updateViewTogglePill(true));
+    window.addEventListener('resize', () => updateViewTogglePill(true));
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', runEntryPreloader);
     } else {
