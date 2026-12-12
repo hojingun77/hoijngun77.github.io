@@ -938,6 +938,236 @@
 
     const behindArchiveStore = {};
 
+    const ASTRID_BEHIND_MD_FALLBACK = `# [기획안] 카탈리스트: 오리진 (CATALYST: ORIGIN)
+
+> **문서 목적:** 글로벌 액션 MMORPG 《카탈리스트: 오리진》의 핵심 배경 세계관, 영토 규칙, 생성형 AI 기반 위인 합성 및 메타 분산 시스템, Lv.1~Lv.50 차등 스탯 성장 구조, 캐릭터 커스터마이징·스킬 생성 로직, 적대 개체·유물 드랍 구조, 그리고 205개국 역량별 위인 데이터베이스를 정리한 마스터 기획안입니다.
+
+## 1. 프로젝트 기본 개요
+
+* **타이틀:** **카탈리스트: 오리진 (CATALYST: ORIGIN)**
+* **장르:** 쿼터뷰 액션 MMORPG (《로스트아크》 스타일의 직관적 커스터마이징과 호쾌한 액션 전투·레이드·분쟁 필드 탐험 구조)
+* **배경 무대:** 전 세계 205개국(UN 정회원국·옵서버·자유연합국·부분 승인국 포함)의 최전성기 영토가 단일 지도 위에 중첩된 세계
+* **핵심 플레이 경험(Core Loop):**
+  1. **시작 국가(출신 거점) 선택:** 유저가 전 세계 205개국 중 플레이를 시작할 국가를 선택 *(합성 맥락의 프리즘이자 캐릭터의 태생적 체질·인종적 외형 범위를 결정)*
+  2. **위인 3인 배합 및 성별 선택:** 합성할 각 국가의 대표 위인 **3명**(주핵·부핵·촉매 슬롯 배정)과 캐릭터 성별을 선택
+  3. **AI 캐릭터 연성 & 커스터마이징:** AI가 세 위인과 시작 국가를 연산해 전투 아키타입·스킬·**만렙(Lv.50) 목표 역량 및 성장 곡선**·패시브·AI 보이스를 도출하고, 유저가 시작 국가의 인종·기후 범주 내에서 세부 외형을 직접 커스터마이징
+  4. **여정 시작 및 개화 성장:** 1레벨 미개화 상태에서 출발해 50레벨까지 위인의 역량을 점진적으로 개화시키며, 영토 중첩 경계(분쟁 필드·레이드 던전)를 돌파하고 실존 유물을 파밍함
+
+## 2. 세계관 기점: 실존 역사적 사건
+
+### ① 선정 사건: 1522년 마젤란-엘카노 원정대의 인류 최초 세계 일주 완수
+
+* **역사적 배경 (Fact Check):**
+  * 1519년 9월 20일 페르디난드 마젤란이 이끄는 5척의 함대가 스페인에서 출항하여 남아메리카 해협과 태평양을 횡단함.
+  * 1521년 필리핀 막탄 전투에서 마젤란이 전사한 뒤, 후안 세바스티안 엘카노가 지휘권을 이어받아 1522년 9월 6일 기함 '빅토리아(Victoria)호' 단 1척으로 스페인에 귀환하며 인류 최초의 세계 일주를 완수함.
+  * **결정적 현상('사라진 하루'):** 원정에 동행한 학자 안토니오 피가페타(Antonio Pigafetta)가 하루도 빠짐없이 항해일지를 기록했음에도, 귀환 시점의 현지 날짜와 정확히 24시간(1일)이 어긋나는 현상(지구의 자전과 서향 항해에 따른 날짜변경선 원리)을 인류 역사상 최초로 실증함.
+
+### ② 세계관 연결 서사
+
+* **시공 균열의 발생:** 빅토리아호가 지구를 한 바퀴 감싸는 폐곡선(Closed Loop)을 완성한 순간, 항해자들의 시간과 세계의 시간 사이에 발생한 '존재하지만 기록되지 않은 24시간의 공백(사라진 하루)'이 시공 균열로 폭발함.
+* **전 세계 전성기의 소환:** 이 항해가 유럽·아메리카·아시아·아프리카 및 태평양 도서 지역까지 지구 전체를 물리적으로 연결한 최초의 사건이었던 만큼, 24시간의 시공 틈새로 **현존 205개국 전체의 가장 찬란했던 전성기 영토**가 한 지도에 동시에 소환됨.
+
+## 3. 월드맵 및 영토 중첩 규칙
+
+* **참여 국가 범위:** 현시점 기준 전 세계 205개국 전체 (UN 정회원국 193 + UN 옵서버 2 + 자유연합국 2 + 부분 승인국 8)
+* **전성기 영토 설정 원칙:**
+  * 각 국가는 역사상 가장 번성했던 시기의 영토 크기를 기준으로 월드맵에 배치됨.
+  * 해양 도서 국가(소국)의 영토 비대칭을 보완하기 위해, 전성기 기준 **배타적 해양 권역 및 원양 항해 교역로**를 영토 판정에 포함함.
+* **영토 중첩 해결 및 RPG 필드화:**
+  * 복수 국가의 전성기 영토가 겹치는 구역은 두 문명의 중심지 사이 등거리선(중간값)을 기준으로 국경을 자동 재획정함.
+  * 재획정된 국경 경계 지대는 각 문명의 에너지와 역사가 충돌하는 주요 PvP 및 대규모 레이드 분쟁 필드(던전)로 기능함.
+
+## 4. AI 위인 합성 시스템 ('피가페타의 아카이브')
+
+원정 기간 각지의 문화와 인물을 객관적으로 기록했던 피가페타의 항해일지를 모티프로 한 게임 내 AI 분석·생성 엔진입니다.
+
+### ① 국가별 위인 데이터베이스(DB) 구축 원칙
+
+* **1개국 - 1인 대표 위인 매핑:** 205개국별로 가장 상징적인 작고한 실존 위인 1명씩을 지정하여 DB 구성. (1순위 최고 인지도 대표 위인, 2순위 3대 역량 축 밸런스 보강 / 상세 목록은 하단 **부록** 참조)
+* **AI 도입의 필연성:** 205개국 시작 국가 선택과 위인 3인 가중치 배합을 결합하면 수억 가지 이상의 서사·빌드 변주가 발생하므로, 수작업이 아닌 생성형 AI 파이프라인을 통한 분석·합성 구조가 필수적임.
+
+### ② 생애 전반 분석 기반 6대 인간 역량 추상화 및 패시브 이원화
+
+| 역량 대분류 (대표 성향 축) | 세부 수치 항목 (Lv.50 만렙 목표치 · 100점 만점) | AI 데이터 분석 근거 |
+| --- | --- | --- |
+| **신체·무력 축** | **① 완력·지구력** / **② 민첩·기동력** | 생애 전반의 무예 기록, 행군·원정 거리, 신체적 한계 극복, 전장 생존 기간 등 |
+| **지적·전략 축** | **③ 지력·학식** / **④ 전술·통찰안** | 생애 전반의 저술·발명, 행정·법제 개혁, 수적 열세 극복, 병참·보급 설계 등 |
+| **정신·사회 축** | **⑤ 통솔·카리스마** / **⑥ 정신력·신념** | 생애 전반의 집단 결속력, 외교 성과, 유배·투옥·패전 이후 재기 여부 등 |
+| **고유 패시브 데이터** | **⑦ 교집합 역사 사건 키워드 패시브** | 선택된 3명의 역량이 가장 많이 겹치는 역사적 사건에서 추출한 핵심 키워드 |
+
+### ③ 3인 합성 슬롯, 패시브 생성 로직 및 사전 선택 제약
+
+* **동일 역량 축 최대 2인 제한제 (방식 B / 2-1 룰):** 205명의 위인은 3대 대표 성향 축(신체·무력, 지적·전략, 정신·사회) 중 하나로 사전 분류되며, 같은 성향 축의 위인은 최대 2명까지만 허용함.
+* **계층형 가중치 슬롯 (50 / 30 / 20 배분):** 주핵 슬롯(Core · 50%), 부핵 슬롯(Sub · 30%), 촉매 슬롯(Catalyst · 20%)으로 역량과 스킬·패시브 변주 방향을 결정함.
+* **역량 교집합 역사 사건 패시브:** 세 위인의 핵심 역량이 가장 많이 겹치는 역사적 사건을 도출하고 핵심 키워드를 패시브화함.
+
+## 5. 적대 개체(몬스터·보스) 및 6. 실존 유물 시스템
+
+* **일반 필드 몬스터:** 등거리 국경선 절단으로 자아를 잃은 역사적 군세 파편 **'시공 잔향'**과 대항해시대 고지도 공백이 실체화된 **'미지종'** 출현.
+* **필드·레이드 보스 몬스터:** 국경 절단선 위에서 시공 균열 에너지를 흡수해 폭주한 **'균열 각성체'** 토벌 시, **이순신의 장검(쌍룡검)**, **안티키테라 기계**, **피가페타의 항해일지 원본** 등 실존 유물 회수.
+
+## [부록] 전 세계 205개국 대표 위인 데이터베이스 요약
+
+* **역량 축 분포:** **신체·무력 축 68명 (33.2%)** · **지적·전략 축 68명 (33.2%)** · **정신·사회 축 69명 (33.6%)** (전체 원문은 원본 .md 파일 참조)`;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatInlineMarkdown(text) {
+      let out = escapeHtml(text);
+      out = out.replace(/\$\$(.+?)\$\$/g, '<code class="font-mono text-xs bg-paper px-1.5 py-0.5 rounded">$1</code>');
+      out = out.replace(/\$(.+?)\$/g, '<code class="font-mono text-xs bg-paper px-1.5 py-0.5 rounded">$1</code>');
+      out = out.replace(/`([^`]+)`/g, '<code class="font-mono text-xs bg-paper px-1.5 py-0.5 rounded text-ink">$1</code>');
+      out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      out = out.replace(/\\([~*#\[\]])/g, '$1');
+      return out;
+    }
+
+    function renderSimpleMarkdown(mdText) {
+      const lines = String(mdText || '').replace(/\r\n/g, '\n').split('\n');
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+      let inBlockquote = false;
+      let tableRows = [];
+
+      const flushLists = () => {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      };
+      const flushBlockquote = () => {
+        if (inBlockquote) { html += '</blockquote>'; inBlockquote = false; }
+      };
+      const flushTable = () => {
+        if (!tableRows.length) return;
+        const parsed = tableRows.map(r =>
+          r.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim())
+        );
+        const hasSep = parsed.length > 1 && parsed[1].every(c => /^:?-{2,}:?$/.test(c));
+        const header = parsed[0];
+        const body = hasSep ? parsed.slice(2) : parsed.slice(1);
+        html += '<div class="overflow-x-auto my-3"><table class="doc-table"><thead><tr>';
+        header.forEach(h => { html += `<th>${formatInlineMarkdown(h)}</th>`; });
+        html += '</tr></thead><tbody>';
+        body.forEach(row => {
+          html += '<tr>';
+          row.forEach(cell => { html += `<td>${formatInlineMarkdown(cell)}</td>`; });
+          html += '</tr>';
+        });
+        html += '</tbody></table></div>';
+        tableRows = [];
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        const trimmed = raw.trim();
+
+        if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+          flushLists();
+          flushBlockquote();
+          tableRows.push(trimmed);
+          continue;
+        } else {
+          flushTable();
+        }
+
+        if (!trimmed) {
+          flushLists();
+          flushBlockquote();
+          continue;
+        }
+
+        if (trimmed.startsWith('>')) {
+          flushLists();
+          if (!inBlockquote) {
+            html += '<blockquote class="bg-paper border-l-4 border-ink px-4 py-3 rounded-r-xl text-sm text-ink/85 space-y-1 my-2">';
+            inBlockquote = true;
+          }
+          html += `<p>${formatInlineMarkdown(trimmed.replace(/^>\s?/, ''))}</p>`;
+          continue;
+        } else {
+          flushBlockquote();
+        }
+
+        const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (headingMatch) {
+          flushLists();
+          const level = headingMatch[1].length;
+          const content = formatInlineMarkdown(headingMatch[2]);
+          if (level === 1) {
+            html += `<h3 class="text-xl sm:text-2xl font-bold text-ink pb-2 border-b-2 border-ink mt-2">${content}</h3>`;
+          } else if (level === 2) {
+            html += `<h4 class="text-lg font-bold text-ink border-l-4 border-ink pl-3 mt-5 mb-2">${content}</h4>`;
+          } else {
+            html += `<h5 class="text-base font-bold text-slate mt-4 mb-1">${content}</h5>`;
+          }
+          continue;
+        }
+
+        const ulMatch = trimmed.match(/^[*+-]\s+(.+)$/);
+        if (ulMatch) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) {
+            html += '<ul class="list-disc pl-5 space-y-1.5 text-sm leading-relaxed text-ink/85">';
+            inUl = true;
+          }
+          html += `<li>${formatInlineMarkdown(ulMatch[1])}</li>`;
+          continue;
+        }
+
+        const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+        if (olMatch) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) {
+            html += '<ol class="list-decimal pl-5 space-y-1.5 text-sm leading-relaxed text-ink/85">';
+            inOl = true;
+          }
+          html += `<li>${formatInlineMarkdown(olMatch[1])}</li>`;
+          continue;
+        }
+
+        flushLists();
+        html += `<p class="text-sm leading-relaxed text-ink/85">${formatInlineMarkdown(trimmed)}</p>`;
+      }
+
+      flushTable();
+      flushLists();
+      flushBlockquote();
+      return html;
+    }
+
+    async function hydrateBehindMarkdownDocs(items) {
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        if (item.type !== 'md') continue;
+        const container = document.getElementById(`behind-md-body-${i}`);
+        if (!container) continue;
+
+        try {
+          if (item.rawText) {
+            container.innerHTML = renderSimpleMarkdown(item.rawText);
+            continue;
+          }
+          const res = await fetch(item.url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const text = await res.text();
+          container.innerHTML = renderSimpleMarkdown(text);
+        } catch (err) {
+          if (item.fallbackText) {
+            container.innerHTML = renderSimpleMarkdown(item.fallbackText);
+          } else {
+            container.innerHTML = `<p class="text-xs text-slate">마크다운 문서를 불러오지 못했습니다. (<code>${escapeHtml(item.name)}</code>)</p>`;
+          }
+        }
+      }
+    }
+
     function clearLocalOverrides() {
       localUploadedPdf = null;
       if (localUploadedVideo && localUploadedVideo.url) {
@@ -976,14 +1206,12 @@
           './assets/01-astrid-02.jpg'
         ],
         behindAssets: [
-          { name: '아스트리드 린 최종본.jpg', label: '최종본 키아트 01', type: 'image', url: './assets/behind/아스트리드 린/아스트리드 린 최종본.jpg' },
-          { name: '아스트리드 린 최종본2.jpg', label: '최종본 키아트 02', type: 'image', url: './assets/behind/아스트리드 린/아스트리드 린 최종본2.jpg' },
-          { name: '아스트리드 린 정면.jpg', label: '캐릭터 3면도 — 정면', type: 'image', url: './assets/behind/아스트리드 린/아스트리드 린 정면.jpg' },
-          { name: '아스트리드 린 측면.jpg', label: '캐릭터 3면도 — 측면', type: 'image', url: './assets/behind/아스트리드 린/아스트리드 린 측면.jpg' },
-          { name: '아스트리드 린 후면.jpg', label: '캐릭터 3면도 — 후면', type: 'image', url: './assets/behind/아스트리드 린/아스트리드 린 후면.jpg' },
-          { name: '아스트리드 린 시그니처 보이스.mp3', label: '시그니처 보이스 01', type: 'audio', url: './assets/behind/아스트리드 린/아스트리드 린 시그니처 보이스.mp3' },
-          { name: '아스트리드 린 시그니처 보이스2.mp3', label: '시그니처 보이스 02', type: 'audio', url: './assets/behind/아스트리드 린/아스트리드 린 시그니처 보이스2.mp3' },
-          { name: '아스트리드 린 무기 모음.mp3', label: '전용 무기 합성 SFX 모음', type: 'audio', url: './assets/behind/아스트리드 린/아스트리드 린 무기 모음.mp3' }
+          { name: 'astrid-lin-keyart.jpg', label: '아스트리드 린 키아트', type: 'image', url: './assets/behind/아스트리드 린/astrid-lin-keyart.jpg' },
+          { name: '게임 로고 디자인.jpg', label: 'CATALYST: ORIGIN 로고 디자인 CI', type: 'image', url: './assets/behind/아스트리드 린/게임 로고 디자인.jpg' },
+          { name: '게임 세계관 및 시스템 기획안 (중간 정리).md', label: '게임 세계관 및 시스템 기획안 (중간 정리)', type: 'md', url: './assets/behind/아스트리드 린/게임 세계관 및 시스템 기획안 (중간 정리).md', fallbackText: ASTRID_BEHIND_MD_FALLBACK },
+          { name: 'astrid_voice_calm.mp3', label: '시그니처 보이스 — 평시 지휘 (Calm)', type: 'audio', url: './assets/behind/아스트리드 린/astrid_voice_calm.mp3' },
+          { name: 'astrid_voice_battle.mp3', label: '시그니처 보이스 — 결전 궁극기 (Battle)', type: 'audio', url: './assets/behind/아스트리드 린/astrid_voice_battle.mp3' },
+          { name: 'A_quick_dry_musket.mp3', label: '전용 무기 합성 SFX (머스킷 사격 + 참격)', type: 'audio', url: './assets/behind/아스트리드 린/A_quick_dry_musket.mp3' }
         ],
         title: 'CATALYST: ORIGIN — 캐릭터 로어북 <아스트리드 린>',
         displayTitle: 'CATALYST: ORIGIN —<br />캐릭터 로어북 &lt;아스트리드 린&gt;',
@@ -2097,7 +2325,7 @@
                 <span class="text-xs text-slate block mt-1 leading-relaxed">${proj.role}</span>
               </div>
               <div class="md:col-span-2 flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-display font-medium ${proj.spectrum === 'AI-Native' ? 'bg-ink text-pure' : 'bg-paper text-ink border border-ink/12'}">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-display font-medium ${proj.spectrum === 'AI-Native' ? 'bg-ink text-pure' : proj.spectrum === 'Hybrid-AI' ? 'bg-paper text-ink border border-ink' : 'bg-paper text-ink border border-ink/12'}">
                   <span>${proj.spectrum}</span>
                   <span class="tracking-tighter">${proj.dots}</span>
                 </span>
@@ -2133,7 +2361,7 @@
                 <div class="space-y-3">
                   <div class="flex items-center justify-between text-xs font-display">
                     <span class="text-slate font-semibold">${proj.num} · ${proj.category}</span>
-                    <span class="px-2.5 py-0.5 rounded-full ${proj.spectrum === 'AI-Native' ? 'bg-ink text-pure' : 'bg-pure text-ink border border-ink/10'}">
+                    <span class="px-2.5 py-0.5 rounded-full ${proj.spectrum === 'AI-Native' ? 'bg-ink text-pure' : proj.spectrum === 'Hybrid-AI' ? 'bg-pure text-ink border border-ink' : 'bg-pure text-ink border border-ink/10'}">
                       ${proj.spectrum} ${proj.dots}
                     </span>
                   </div>
@@ -2479,16 +2707,8 @@
               <div class="space-y-1.5">
                 <span class="font-display text-xs uppercase tracking-widest text-slate">PDF.JS ALL-PAGE SCROLL &amp; MULTI-IMAGE VIEWER</span>
                 <h3 class="text-xl font-bold">원본 파일 뷰어: <span class="font-sans text-slate">${proj.cleanName}</span></h3>
-                <p class="text-xs text-ink/70 leading-relaxed">
-                  <strong>PDF.js 연동 완료:</strong> 서버의 <code>./assets/</code>에 PDF 파일 1개만 올려두면 PC와 모바일(아이폰 Safari·카톡 인앱 포함) 모두에서 전체 페이지가 세로로 부드럽게 스크롤됩니다.
-                </p>
                 ${filePillsHtml}
               </div>
-
-              <label class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink hover:bg-slate text-pure text-xs font-semibold cursor-pointer transition shadow">
-                <span>📂 내 PC 파일 선택 (PDF / 이미지 / MP3 / MP4)</span>
-                <input type="file" multiple accept=".pdf,.mp4,.webm,.mp3,.wav,.m4a,.ogg,audio/*,.png,.jpg,.jpeg,.webp" onchange="handleLocalOriginalUpload(event)" class="hidden" />
-              </label>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 bg-paper/75 border border-ink/10 rounded-2xl px-4 py-2.5">
@@ -2701,12 +2921,6 @@
               PC와 모바일(아이폰·안드로이드) 모든 방문자에게 전체 페이지가 세로 스크롤로 자동 렌더링됩니다.
             </p>
           </div>
-          <div class="pt-1">
-            <label class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink hover:bg-slate text-pure text-xs sm:text-sm font-semibold cursor-pointer transition shadow">
-              <span>📂 지금 내 PC의 PDF 파일로 바로 스크롤 테스트하기</span>
-              <input type="file" multiple accept=".pdf,.mp4,.webm,.png,.jpg,.jpeg,.webp" onchange="handleLocalOriginalUpload(event)" class="hidden" />
-            </label>
-          </div>
           <p class="text-[11px] text-slate">※ 원본 파일명 참고: <span class="font-mono">${sourceRef}</span></p>
         </div>
       `;
@@ -2720,6 +2934,7 @@
         label: item.label || item.name,
         type: item.type,
         url: encodeURI(item.url),
+        fallbackText: item.fallbackText || '',
         isBuiltIn: true
       }));
       const uploadedItems = (behindArchiveStore[proj.id] || []).map(item => ({
@@ -2751,7 +2966,7 @@
             <div class="pt-1">
               <label class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink hover:bg-slate text-pure text-xs sm:text-sm font-semibold cursor-pointer transition shadow">
                 <span>+ 부가 자료 업로드 (이미지 · 오디오 · 영상 · PDF)</span>
-                <input type="file" multiple accept="image/*,audio/*,.mp3,.wav,.m4a,.ogg,video/*,.pdf" onchange="handleBehindArchiveUpload(event)" class="hidden" />
+                <input type="file" multiple accept="image/*,audio/*,.mp3,.wav,.m4a,.ogg,video/*,.pdf,.md,.markdown,text/markdown" onchange="handleBehindArchiveUpload(event)" class="hidden" />
               </label>
             </div>
           </div>
@@ -2767,7 +2982,7 @@
           <div class="flex items-center gap-2">
             <label class="px-3 py-1 rounded-full bg-ink hover:bg-slate text-pure text-[11px] font-semibold cursor-pointer transition">
               + 자료 추가
-              <input type="file" multiple accept="image/*,audio/*,.mp3,.wav,.m4a,.ogg,video/*,.pdf" onchange="handleBehindArchiveUpload(event)" class="hidden" />
+              <input type="file" multiple accept="image/*,audio/*,.mp3,.wav,.m4a,.ogg,video/*,.pdf,.md,.markdown,text/markdown" onchange="handleBehindArchiveUpload(event)" class="hidden" />
             </label>
             ${uploadedItems.length > 0 ? `
               <button type="button" onclick="clearBehindArchive('${proj.id}')" class="px-3 py-1 rounded-full bg-pure hover:bg-red-600 hover:text-pure border border-ink/15 text-[11px] font-semibold transition cursor-pointer">
@@ -2781,8 +2996,8 @@
             <div class="viewer-page-frame w-full rounded-xl overflow-hidden bg-white shadow-md border border-ink/10" data-page="${i + 1}">
               <div class="flex items-center justify-between px-4 py-2.5 bg-paper/70 border-b border-ink/10 text-xs gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="shrink-0 font-display text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${item.type === 'audio' ? 'bg-ink text-pure' : 'bg-pure text-slate border border-ink/15'}">
-                    ${item.type === 'audio' ? 'AUDIO' : item.type === 'video' ? 'VIDEO' : item.type === 'pdf' ? 'PDF' : 'IMAGE'}
+                  <span class="shrink-0 font-display text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${item.type === 'audio' ? 'bg-ink text-pure' : item.type === 'md' ? 'bg-slate text-pure' : 'bg-pure text-slate border border-ink/15'}">
+                    ${item.type === 'audio' ? 'AUDIO' : item.type === 'video' ? 'VIDEO' : item.type === 'pdf' ? 'PDF' : item.type === 'md' ? 'MARKDOWN' : 'IMAGE'}
                   </span>
                   <span class="font-semibold text-ink truncate">${pad(i + 1)}. ${item.label}</span>
                   ${item.label !== item.name ? `<span class="hidden sm:inline font-mono text-[11px] text-slate truncate">(${item.name})</span>` : ''}
@@ -2809,7 +3024,9 @@
                   ? `<video controls playsinline class="w-full max-h-[65vh] bg-black" src="${item.url}"></video>`
                   : item.type === 'pdf'
                     ? `<iframe title="${item.name}" src="${item.url}" class="w-full h-[65vh] bg-white"></iframe>`
-                    : `<img src="${item.url}" alt="${item.label}" loading="lazy" class="w-full h-auto block" />`
+                    : item.type === 'md'
+                      ? `<div id="behind-md-body-${i}" class="p-6 sm:p-8 bg-white text-ink space-y-3 break-keep"><p class="text-xs text-slate">마크다운 기획안 문서를 불러오는 중...</p></div>`
+                      : `<img src="${item.url}" alt="${item.label}" loading="lazy" class="w-full h-auto block" />`
               }
             </div>
           `).join('')}
@@ -2818,6 +3035,7 @@
 
       applyViewerStackLayout();
       setupPageObserver(total);
+      hydrateBehindMarkdownDocs(allItems);
     }
 
     function handleBehindArchiveUpload(event) {
@@ -2837,13 +3055,24 @@
             ? 'video'
             : (file.type === 'application/pdf' || lower.endsWith('.pdf'))
               ? 'pdf'
-              : 'image';
-        behindArchiveStore[proj.id].push({
+              : /\.(md|markdown)$/.test(lower)
+                ? 'md'
+                : 'image';
+        const entry = {
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
           name: file.name,
           type,
           url: URL.createObjectURL(file)
-        });
+        };
+        if (type === 'md') {
+          file.text().then(txt => {
+            entry.rawText = txt;
+            if (currentViewerMode === 'file' && currentFileSubMode === 'images') {
+              renderFileViewerStage();
+            }
+          });
+        }
+        behindArchiveStore[proj.id].push(entry);
       });
 
       currentFileSubMode = 'images';
@@ -2917,7 +3146,7 @@
       const behindFiles = files.filter(f =>
         f.type.startsWith('image/') ||
         f.type.startsWith('audio/') ||
-        /\.(mp3|wav|m4a|ogg)$/i.test(f.name)
+        /\.(mp3|wav|m4a|ogg|md|markdown)$/i.test(f.name)
       );
       if (behindFiles.length) {
         handleBehindArchiveUpload(event);
