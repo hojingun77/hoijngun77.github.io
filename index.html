@@ -511,8 +511,8 @@
                 </svg>
               </div>
 
-              <div class="space-y-2 flex-1">
-                <p id="ci-decode-desc" class="text-xs sm:text-[13px] text-ink/80 min-h-[88px] whitespace-nowrap" style="line-height: 1.65;">
+              <div class="space-y-2 flex-1 min-w-0">
+                <p id="ci-decode-desc" class="text-xs sm:text-[13px] text-ink/80 min-h-[88px] break-keep whitespace-normal" style="line-height: 1.65;">
                   첫눈에는 인사말 <strong>“Hi!”</strong>로,<br />
                   이어서 디지털을 뜻하는 <strong>0과 1</strong>로,<br />
                   전체를 읽으면 <strong>H-O-J-I-N</strong><br />
@@ -2482,15 +2482,15 @@
       if (mode === 'hi') {
         if (partN) partN.classList.add('ci-dim');
         badge.textContent = '01 / GREETING';
-        desc.innerHTML = '<strong>“Hi!” (첫인사):</strong> 좌측 대문자 H와 우측 소문자 i가 결합해 방문객을 맞이하는 직관적이고 친근한 인사말입니다.';
+        desc.innerHTML = '<strong>“Hi!” (첫인사):</strong><br />좌측 대문자 H와 우측 소문자 i가 결합해 방문객을 맞이하는 직관적이고 친근한 인사말입니다.';
       } else if (mode === 'binary') {
         if (partH) partH.classList.add('ci-dim');
         if (partN) partN.classList.add('ci-dim');
         badge.textContent = '02 / BINARY CODE';
-        desc.innerHTML = '<strong>0 &amp; 1 (디지털 코드):</strong> 우측 상단의 원형(0)과 하단 직선 획(1)이 AI와 디지털 기술의 근간인 이진 코드를 상징합니다.';
+        desc.innerHTML = '<strong>0 &amp; 1 (디지털 코드):</strong><br />우측 상단의 원형(0)과 하단 직선 획(1)이 AI와 디지털 기술의 근간인 이진 코드를 상징합니다.';
       } else if (mode === 'hojin') {
         badge.textContent = '03 / MONOGRAM';
-        desc.innerHTML = '<strong>H · O · J · I · N:</strong> H의 세로·가로획, 상단 원(O), 하단 꺾임(J), 우측 세로획과 점(I), 대각선 획(N)으로 이름 다섯 글자를 압축했습니다.';
+        desc.innerHTML = '<strong>H · O · J · I · N:</strong><br />H의 세로·가로획, 상단 원(O), 하단 꺾임(J), 우측 세로획과 점(I), 대각선 획(N)으로 이름 다섯 글자를 압축했습니다.';
       } else {
         badge.textContent = 'ALL LAYERS';
         desc.innerHTML = '첫눈에는 인사말 <strong>“Hi!”</strong>로,<br />이어서 디지털을 뜻하는 <strong>0과 1</strong>로,<br />전체를 읽으면 <strong>H-O-J-I-N</strong><br />다섯 글자가 드러납니다.';
