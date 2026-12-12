@@ -2841,8 +2841,7 @@
         if (counter) counter.textContent = `01 / ${pad(totalPages)}`;
 
         stage.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-ink/10 text-xs text-ink/75">
-            <span class="font-mono font-medium truncate max-w-[70%]">📄 ${displayLabel} · 총 ${totalPages}페이지 (PDF.js 세로 스크롤)</span>
+          <div class="flex flex-wrap items-center justify-end gap-2 pb-3 mb-3 border-b border-ink/10 text-xs text-ink/75">
             <div class="flex items-center gap-3">
               <span id="pdf-render-progress" class="font-display text-[11px] text-slate">렌더링 0 / ${totalPages}</span>
               ${externalUrl ? `<a href="${externalUrl}" target="_blank" rel="noopener" class="underline font-semibold text-ink hover:text-slate">새 탭 열기 ↗</a>` : ''}
