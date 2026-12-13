@@ -2788,10 +2788,6 @@
         if (counter) counter.textContent = 'VIDEO';
         stage.innerHTML = `
           <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-ink/75 px-1">
-              <span class="font-mono">${activeFile.path}</span>
-              <span class="text-slate">서버 ./assets/ 폴더에 MP4 배치 시 자동 재생</span>
-            </div>
             <video controls playsinline class="w-full max-h-[68vh] rounded-xl bg-black border border-ink/15" src="${activeFile.path}"></video>
           </div>
         `;
